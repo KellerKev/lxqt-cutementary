@@ -9,7 +9,7 @@ backup=${XDG_STATE_HOME:-$HOME/.local/state}/lxqt-cutementary/backup
 files=(lxqt/lxqt.conf lxqt/panel.conf Kvantum/kvantum.kvconfig gtk-3.0/settings.ini
        openbox/rc.xml picom.conf)
 
-for path in /usr/share/Kvantum/KvArc /usr/share/themes/Arc/gtk-3.0 /usr/share/icons/ePapirus; do
+for path in /usr/share/Kvantum/KvArc /usr/share/themes/Arc/gtk-3.0 /usr/share/icons/Papirus/index.theme; do
     [[ -e $path ]] || echo "Warning: $path is missing, see Requirements in README.md" >&2
 done
 

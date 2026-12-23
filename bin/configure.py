@@ -108,11 +108,11 @@ def openbox():
 
 
 set_keys(CONFIG / "lxqt/lxqt.conf", {
-    "General": {"theme": "Cutementary", "icon_theme": "ePapirus"},
+    "General": {"theme": "Cutementary", "icon_theme": "Papirus"},
     "Qt": {"style": "kvantum", "font": f'"{FONT},10,-1,5,50,0,0,0,0,0"'},
 })
 set_keys(CONFIG / "Kvantum/kvantum.kvconfig", {"General": {"theme": "KvArc"}})
 set_keys(CONFIG / "gtk-3.0/settings.ini", {"Settings": {
-    "gtk-theme-name": "Arc", "gtk-icon-theme-name": "ePapirus", "gtk-font-name": f"{FONT} 10"}})
+    "gtk-theme-name": "Arc", "gtk-icon-theme-name": "Papirus", "gtk-font-name": f"{FONT} 10"}})
 panel()
 openbox()

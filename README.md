@@ -12,8 +12,8 @@ This is an independent project, not affiliated with elementary or CutefishOS.
 
 ## Requirements
 
-Built on Lubuntu 25.04 with LXQt 2.1, Openbox and picom 12 on X11. Other
-versions are untested. Lubuntu already ships everything needed; elsewhere:
+Runs on Lubuntu 26.04 with LXQt 2.3, Openbox and picom 12 on X11. It was first
+built on Lubuntu 25.04 with LXQt 2.1. Other versions are untested. Lubuntu already ships everything needed; elsewhere:
 
     sudo apt install picom qt-style-kvantum qt-style-kvantum-themes arc-theme papirus-icon-theme
 
