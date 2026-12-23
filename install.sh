@@ -9,6 +9,10 @@ backup=${XDG_STATE_HOME:-$HOME/.local/state}/lxqt-cutementary/backup
 files=(lxqt/lxqt.conf lxqt/panel.conf Kvantum/kvantum.kvconfig gtk-3.0/settings.ini
        openbox/rc.xml picom.conf)
 
+if ! command -v plank >/dev/null; then
+    echo "Plank is needed for the dock. Install it first: sudo apt install plank" >&2
+    exit 1
+fi
 for path in /usr/share/Kvantum/KvArc /usr/share/themes/Arc/gtk-3.0 /usr/share/icons/Papirus/index.theme; do
     [[ -e $path ]] || echo "Warning: $path is missing, see Requirements in README.md" >&2
 done
@@ -29,9 +33,10 @@ if [[ ! -d $backup ]]; then
     echo "Backed up current settings to $backup"
 fi
 
-mkdir -p "$data/lxqt/themes" "$data/themes" "$data/lxqt-cutementary" "$config"
+mkdir -p "$data/lxqt/themes" "$data/themes" "$data/plank/themes" "$data/lxqt-cutementary" "$config"
 cp -r "$here/lxqt/Cutementary" "$data/lxqt/themes/"
 cp -r "$here/openbox/Cutementary" "$data/themes/"
+cp -r "$here/plank/Cutementary" "$data/plank/themes/"
 cp "$here/wallpapers/cutementary.png" "$data/lxqt-cutementary/"
 cp "$here/picom/picom.conf" "$config/picom.conf"
 
@@ -59,5 +64,8 @@ if [[ -n ${DISPLAY:-} ]]; then
     pkill -USR1 -u "$USER" -x picom || true
     pcmanfm-qt --profile=lxqt --set-wallpaper "$data/lxqt-cutementary/cutementary.png" \
         --wallpaper-mode zoom || true
+    if ! pgrep -u "$USER" -f '^plank -n cutementary$' >/dev/null; then
+        setsid -f plank -n cutementary >/dev/null 2>&1 || true
+    fi
 fi
-echo "Done. Log out and back in to get the new top bar and dock."
+echo "Done. Log out and back in to get the new top bar."

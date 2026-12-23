@@ -1,13 +1,7 @@
-/* Cutementary: elementary-style top bar, Cutefish-style dock */
+/* Cutementary: elementary-style top bar (the dock is themed in plank/) */
 
-LXQtPanel[position="Top"] #BackgroundWidget {
+LXQtPanel #BackgroundWidget {
     background: rgba(20, 24, 32, 72%);
-}
-LXQtPanel[position="Bottom"] #BackgroundWidget {
-    background: rgba(250, 250, 252, 78%);
-    border: 1px solid rgba(255, 255, 255, 60%);
-    border-radius: 16px;
-    margin-bottom: 6px;
 }
 
 QToolTip {
@@ -36,36 +30,10 @@ Plugin > QToolButton:hover,
 Plugin > QWidget > QToolButton:hover,
 LXQtPanelPlugin > QToolButton:hover { background: rgba(255, 255, 255, 18%); }
 
-/* Dock */
-#QuickLaunch QToolButton {
-    margin: 4px 2px 10px 2px;
-    padding: 2px;
-    border: none;
-    border-radius: 10px;
-}
-#QuickLaunch QToolButton:hover { background: rgba(0, 0, 0, 9%); }
-#QuickLaunch QToolButton:pressed { background: rgba(0, 0, 0, 16%); }
-#QuickLaunchPlaceHolder { color: #555761; }
-
-#TaskBar QToolButton {
-    margin: 4px 2px 10px 2px;
-    padding: 2px;
-    border: none;
-    border-bottom: 3px solid rgba(0, 0, 0, 18%);
-    border-radius: 10px;
-    color: #333333;
-}
-#TaskBar QToolButton:hover { background: rgba(0, 0, 0, 9%); }
-#TaskBar QToolButton:on {
-    background: rgba(54, 137, 230, 16%);
-    border-bottom: 3px solid #3689e6;
-}
-#TaskBar QToolButton[urgent="true"] { background: rgba(243, 115, 41, 45%); }
-#TaskBar LXQtGroupPopup {
-    background: #fafafc;
-    border: 1px solid #d4d4d8;
-    border-radius: 8px;
-}
+/* Optional quick launch and taskbar */
+#TaskBar QToolButton:on { background: rgba(255, 255, 255, 22%); }
+#TaskBar QToolButton[urgent="true"] { background: rgba(243, 115, 41, 60%); }
+#TaskBar LXQtGroupPopup { background: #2b2f38; border-radius: 8px; }
 
 /* Application menu */
 #FancyMenu, #MainMenu {

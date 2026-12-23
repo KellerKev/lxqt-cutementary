@@ -2,11 +2,13 @@
 """Apply Cutementary settings to the user's config files, leaving other keys alone."""
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+DOCK = "cutementary"
 FONT = sys.argv[1] if len(sys.argv) > 1 else "Ubuntu"
 
 
@@ -37,36 +39,27 @@ def desktop_file(*names):
     return None
 
 
+def drop_sections(path, names):
+    """Remove whole INI sections."""
+    keep, out = True, []
+    for line in path.read_text().splitlines():
+        if line.startswith("["):
+            keep = line.strip("[]") not in names
+        if keep:
+            out.append(line)
+    path.write_text("\n".join(out).rstrip("\n") + "\n")
+
+
 def panel():
-    wanted = [
-        desktop_file("pcmanfm-qt.desktop"),
-        desktop_file("google-chrome.desktop", "firefox.desktop", "firefox_firefox.desktop",
-                     "org.kde.falkon.desktop"),
-        desktop_file("qterminal.desktop"),
-        desktop_file("featherpad.desktop"),
-        desktop_file("libreoffice-writer.desktop"),
-        desktop_file("org.kde.discover.desktop"),
-        desktop_file("lxqt-config.desktop"),
-    ]
-    apps = [a for a in wanted if a]
-    dock_apps = {f"apps\\{i}\\desktop": a for i, a in enumerate(apps, 1)}
-    dock_apps["apps\\size"] = len(apps)
-    set_keys(CONFIG / "lxqt/panel.conf", {
-        "General": {"panels": "panel1, dock"},
+    conf = CONFIG / "lxqt/panel.conf"
+    set_keys(conf, {
+        "General": {"panels": "panel1"},
         "panel1": {
             "plugins": "fancymenu, desktopswitch, spacer-left, worldclock, spacer-right, "
                        "mount, volume, tray, statusnotifier",
             "position": "Top", "alignment": 0, "width": 100, "width-percent": "true",
             "panelSize": 30, "iconSize": 18, "lineCount": 1,
             "hidable": "false", "reserve-space": "true",
-        },
-        "dock": {
-            "plugins": "docklaunch, docktasks",
-            "position": "Bottom", "desktop": 0, "alignment": 0,
-            "width": 760, "width-percent": "false",
-            "panelSize": 66, "iconSize": 40, "lineCount": 1,
-            "hidable": "true", "hide-on-overlap": "true", "visible-margin": "false",
-            "animation-duration": 150, "show-delay": 0, "reserve-space": "false",
         },
         "fancymenu": {"type": "fancymenu", "alignment": "Left", "showText": "true",
                       "text": "Apps"},
@@ -77,11 +70,44 @@ def panel():
         "worldclock": {"type": "worldclock", "alignment": "Left", "formatType": "custom",
                        "useAdvancedManualFormat": "true",
                        "customFormat": "\"ddd d. MMM   HH:mm\""},
-        "docklaunch": {"type": "quicklaunch", "alignment": "Left", **dock_apps},
-        "docktasks": {"type": "taskbar", "alignment": "Left", "buttonStyle": "Icon",
-                      "groupingEnabled": "true", "buttonWidth": 52, "buttonHeight": 52,
-                      "closeOnMiddleClick": "false"},
     })
+    # Earlier versions used an LXQt panel as the dock.
+    drop_sections(conf, {"dock", "docklaunch", "docktasks"})
+
+
+def dock():
+    """Set up a separate Plank dock, so an existing "dock1" is left alone."""
+    launchers = CONFIG / "plank" / DOCK / "launchers"
+    settings = {"theme": "Cutementary", "position": "bottom", "alignment": "center",
+                "icon-size": 44, "hide-mode": "intelligent"}
+    if not launchers.exists():  # keep the user's own arrangement on later runs
+        wanted = [
+            desktop_file("pcmanfm-qt.desktop"),
+            desktop_file("google-chrome.desktop", "firefox.desktop", "firefox_firefox.desktop",
+                         "org.kde.falkon.desktop"),
+            desktop_file("qterminal.desktop"),
+            desktop_file("featherpad.desktop"),
+            desktop_file("libreoffice-writer.desktop"),
+            desktop_file("org.kde.discover.desktop"),
+            desktop_file("lxqt-config.desktop"),
+        ]
+        launchers.mkdir(parents=True)
+        items = []
+        for app in filter(None, wanted):
+            name = Path(app).stem + ".dockitem"
+            (launchers / name).write_text(f"[PlankDockItemPreferences]\nLauncher=file://{app}\n")
+            items.append(name)
+        settings["dock-items"] = str(items)
+    schema = f"net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/{DOCK}/"
+    for key, value in settings.items():
+        subprocess.run(["gsettings", "set", schema, key, str(value)], check=True)
+
+    autostart = CONFIG / "autostart/cutementary-dock.desktop"
+    autostart.parent.mkdir(parents=True, exist_ok=True)
+    # The short wait lets picom start first, which Plank needs for transparency.
+    autostart.write_text("[Desktop Entry]\nType=Application\nName=Cutementary dock\n"
+                         f"Exec=sh -c \"sleep 2; exec plank -n {DOCK}\"\n"
+                         "Icon=plank\nOnlyShowIn=LXQt;\n")
 
 
 def openbox():
@@ -115,4 +141,5 @@ set_keys(CONFIG / "Kvantum/kvantum.kvconfig", {"General": {"theme": "KvArc"}})
 set_keys(CONFIG / "gtk-3.0/settings.ini", {"Settings": {
     "gtk-theme-name": "Arc", "gtk-icon-theme-name": "Papirus", "gtk-font-name": f"{FONT} 10"}})
 panel()
+dock()
 openbox()
