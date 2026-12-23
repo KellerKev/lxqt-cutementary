@@ -1,0 +1,15 @@
+Notification, #NotificationArea Notification {
+    background: #fafafc;
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+}
+Notification QLabel { color: #333333; }
+Notification #appLabel, Notification #summaryLabel { font-weight: 600; }
+Notification QPushButton, Notification #closeButton {
+    background: #ececf0;
+    color: #333333;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+Notification QPushButton:hover { background: #dedee4; }

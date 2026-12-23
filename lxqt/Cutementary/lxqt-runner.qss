@@ -1,0 +1,11 @@
+#panel { background: #fafafc; border: 1px solid #d4d4d8; border-radius: 10px; }
+#commandEd, QComboBox, QLineEdit {
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    padding: 6px;
+}
+#commandList { background: #fafafc; color: #333333; border: none; outline: none; }
+#commandList::item { padding: 6px; border-radius: 6px; }
+#commandList::item:selected { background: #3689e6; color: #ffffff; }

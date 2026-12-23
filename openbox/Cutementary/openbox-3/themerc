@@ -1,0 +1,60 @@
+# Cutementary Openbox theme: light, flat title bars
+border.width: 2
+window.client.padding.width: 0
+window.client.padding.height: 0
+window.handle.width: 0
+padding.width: 9
+padding.height: 7
+window.label.text.justify: center
+
+window.active.border.color: #f5f6f7
+window.inactive.border.color: #ececef
+window.active.title.separator.color: #f5f6f7
+window.inactive.title.separator.color: #ececef
+window.active.client.color: #f5f6f7
+window.inactive.client.color: #ececef
+window.active.title.bg: flat solid
+window.active.title.bg.color: #f5f6f7
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #ececef
+window.*.label.bg: parentrelative
+window.active.label.text.color: #333333
+window.inactive.label.text.color: #9a9aa2
+
+window.*.button.*.bg: parentrelative
+window.active.button.*.image.color: #555761
+window.active.button.hover.image.color: #3689e6
+window.active.button.toggled.hover.image.color: #3689e6
+window.active.button.pressed.image.color: #0d52bf
+window.active.button.disabled.image.color: #c4c4ca
+window.inactive.button.*.image.color: #b0b0b8
+window.inactive.button.hover.image.color: #555761
+
+menu.border.width: 1
+menu.border.color: #d4d4d8
+menu.separator.color: #e2e2e8
+menu.separator.padding.width: 8
+menu.separator.padding.height: 3
+menu.title.bg: flat solid
+menu.title.bg.color: #ececef
+menu.title.text.color: #333333
+menu.title.text.justify: center
+menu.items.bg: flat solid
+menu.items.bg.color: #fafafc
+menu.items.text.color: #333333
+menu.items.disabled.text.color: #a0a0a8
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #3689e6
+menu.items.active.text.color: #ffffff
+menu.items.active.disabled.text.color: #d0e2f8
+
+osd.border.width: 1
+osd.border.color: #d4d4d8
+osd.bg: flat solid
+osd.bg.color: #fafafc
+osd.label.bg: parentrelative
+osd.label.text.color: #333333
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #3689e6
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #d4d4d8
