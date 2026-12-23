@@ -7,6 +7,8 @@ An LXQt look inspired by elementary OS and CutefishOS:
 - light Openbox title bars with the close button on the left
 - rounded window corners, soft shadows and short fades through picom
 - matching notifications, runner, Qt and GTK themes, Inter font and wallpaper
+- original app and folder icons, with light tray icons for the dark bar
+- optional login screen (SDDM) and boot splash (Plymouth)
 
 This is an independent project, not affiliated with elementary or CutefishOS.
 
@@ -34,6 +36,20 @@ root, and saves your previous settings to `~/.local/state/lxqt-cutementary/backu
 the first time it runs. If the Inter font is missing, it is fetched with
 `apt-get download` and unpacked into `~/.local/share/fonts/inter`.
 
+The app and folder icons are original drawings made for this project. Apps with a
+logo of their own keep it, and everything else, including the tray, comes from
+Papirus.
+
+### Login screen and boot splash
+
+    sudo ./install-system.sh
+
+This one does need root. It adds a theme for SDDM and one for Plymouth, makes
+them the default and rebuilds the boot image. It needs `sddm`,
+`plymouth-theme-spinner` and Qt 6. To go back:
+
+    sudo ./install-system.sh --remove
+
 ## Uninstall
 
     ./uninstall.sh
@@ -51,6 +67,9 @@ same files (such as panel edits) are lost.
 | Corners, shadows, fades | `picom/picom.conf` |
 | Dock size, starting apps, fonts | `bin/configure.py` |
 | Wallpaper | `bin/make-wallpaper.py` |
+| Icons | `bin/make-icons.py` |
+| Login screen | `sddm/cutementary/` |
+| Boot splash | `plymouth/cutementary/`, `bin/make-splash.py` |
 
 Run `./install.sh` again after editing. To change the apps in the dock, drag icons
 in, out or around; running the installer again keeps your arrangement.

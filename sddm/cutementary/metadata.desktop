@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Cutementary
+Description=Clean login screen matching the Cutementary desktop
+Author=Kevin Keller
+License=Apache-2.0
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=cutementary
+Theme-API=2.0
+QtVersion=6

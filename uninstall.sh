@@ -28,6 +28,7 @@ if [[ -n ${DISPLAY:-} ]]; then
 fi
 
 rm -rf "${config:?}/plank/cutementary" "${data:?}/plank/themes/Cutementary"
-rm -rf "${data:?}/lxqt/themes/Cutementary" "$data/themes/Cutementary" "$data/lxqt-cutementary"
+rm -rf "${data:?}/lxqt/themes/Cutementary" "$data/themes/Cutementary" "$data/lxqt-cutementary" \
+    "$data/icons/Cutementary"
 mv "$backup" "$state/restored-$(date +%Y%m%d-%H%M%S)"
 echo "Restored. Log out and back in to get the old panel. The Inter font was left installed."

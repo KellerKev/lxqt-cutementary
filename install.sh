@@ -37,6 +37,9 @@ mkdir -p "$data/lxqt/themes" "$data/themes" "$data/plank/themes" "$data/lxqt-cut
 cp -r "$here/lxqt/Cutementary" "$data/lxqt/themes/"
 cp -r "$here/openbox/Cutementary" "$data/themes/"
 cp -r "$here/plank/Cutementary" "$data/plank/themes/"
+rm -rf "$data/icons/Cutementary"
+mkdir -p "$data/icons"
+cp -a "$here/icons/Cutementary" "$data/icons/"
 cp "$here/wallpapers/cutementary.png" "$data/lxqt-cutementary/"
 cp "$here/picom/picom.conf" "$config/picom.conf"
 
@@ -68,4 +71,5 @@ if [[ -n ${DISPLAY:-} ]]; then
         setsid -f plank -n cutementary >/dev/null 2>&1 || true
     fi
 fi
-echo "Done. Log out and back in to get the new top bar."
+echo "Done. Log out and back in to see everything."
+echo "For the matching login screen and boot splash: sudo ./install-system.sh"
