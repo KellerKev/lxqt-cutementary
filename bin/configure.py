@@ -8,6 +8,7 @@ from pathlib import Path
 
 HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
 DOCK = "cutementary"
 FONT = sys.argv[1] if len(sys.argv) > 1 else "Ubuntu"
 
@@ -104,9 +105,8 @@ def dock():
 
     autostart = CONFIG / "autostart/cutementary-dock.desktop"
     autostart.parent.mkdir(parents=True, exist_ok=True)
-    # The short wait lets picom start first, which Plank needs for transparency.
     autostart.write_text("[Desktop Entry]\nType=Application\nName=Cutementary dock\n"
-                         f"Exec=sh -c \"sleep 2; exec plank -n {DOCK}\"\n"
+                         f"Exec=\"{DATA}/lxqt-cutementary/start-dock.sh\"\n"
                          "Icon=plank\nOnlyShowIn=LXQt;\n")
 
 

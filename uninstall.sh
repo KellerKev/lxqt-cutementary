@@ -20,6 +20,7 @@ gsettings reset-recursively \
     net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/cutementary/ 2>/dev/null || true
 
 if [[ -n ${DISPLAY:-} ]]; then
+    pkill -u "$USER" -f 'lxqt-cutementary/start-dock.sh$' || true
     pkill -u "$USER" -f '^plank -n cutementary$' || true
     wallpaper=$(cat "$backup/.wallpaper" 2>/dev/null || true)
     [[ -z $wallpaper ]] || pcmanfm-qt --profile=lxqt --set-wallpaper "$wallpaper" || true

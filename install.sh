@@ -40,7 +40,7 @@ cp -r "$here/plank/Cutementary" "$data/plank/themes/"
 rm -rf "$data/icons/Cutementary"
 mkdir -p "$data/icons"
 cp -a "$here/icons/Cutementary" "$data/icons/"
-cp "$here/wallpapers/cutementary.png" "$data/lxqt-cutementary/"
+cp "$here/wallpapers/cutementary.png" "$here/bin/start-dock.sh" "$data/lxqt-cutementary/"
 cp "$here/picom/picom.conf" "$config/picom.conf"
 
 has_inter() { [[ -n $(fc-list "Inter" family) ]]; }
@@ -68,7 +68,7 @@ if [[ -n ${DISPLAY:-} ]]; then
     pcmanfm-qt --profile=lxqt --set-wallpaper "$data/lxqt-cutementary/cutementary.png" \
         --wallpaper-mode zoom || true
     if ! pgrep -u "$USER" -f '^plank -n cutementary$' >/dev/null; then
-        setsid -f plank -n cutementary >/dev/null 2>&1 || true
+        setsid -f "$data/lxqt-cutementary/start-dock.sh" >/dev/null 2>&1 || true
     fi
 fi
 echo "Done. Log out and back in to see everything."
