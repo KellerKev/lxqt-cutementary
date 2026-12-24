@@ -74,6 +74,22 @@ same files (such as panel edits) are lost.
 Run `./install.sh` again after editing. To change the apps in the dock, drag icons
 in, out or around; running the installer again keeps your arrangement.
 
+## Troubleshooting
+
+### White areas flicker on Intel graphics
+
+If plain white windows flicker in every app, not just the browser, the Intel
+driver's framebuffer compression may be the cause. Turning it off appears to have
+stopped the flicker on a laptop with Intel HD 500 graphics (Apollo Lake, kernel
+7.0). The installer does not change this setting. To try it:
+
+    echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT i915.enable_fbc=0"' | sudo tee /etc/default/grub.d/i915-fbc.cfg
+    sudo update-grub
+
+Then restart. It uses slightly more power. To undo it, delete that file, run
+`sudo update-grub` and restart. If the flicker stays, check the panel with an
+external monitor or another operating system.
+
 ## License
 
 Copyright 2026 Kevin Keller. Licensed under the [Apache License 2.0](LICENSE).
