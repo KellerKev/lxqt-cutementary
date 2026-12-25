@@ -1,4 +1,4 @@
-# Cutementary for LXQt
+# Cutelicious for LXQt
 
 ![Desktop with the top bar, dock and wallpaper](screenshots/desktop.png)
 
@@ -6,7 +6,7 @@ An LXQt look inspired by elementary OS and CutefishOS:
 
 - translucent top bar with an app menu, centred clock and tray
 - rounded, self-sizing Plank dock that hides when a window covers it
-- light Openbox title bars with the close button on the left
+- light Openbox title bars with the buttons on the right
 - rounded window corners, soft shadows and short fades through picom
 - matching notifications, runner, Qt and GTK themes, Inter font and wallpaper
 - original app and folder icons, with light tray icons for the dark bar
@@ -29,7 +29,7 @@ Optional login screen:
 
 ## Makes old hardware shine again
 
-Cutementary is built and used every day on an Odys Winbook 14, a budget laptop
+Cutelicious is built and used every day on an Odys Winbook 14, a budget laptop
 with 4 GB of RAM and Intel HD 500 graphics. With Lubuntu underneath, it gives
 small, older machines like this a fresh, modern desktop. Effects are kept light:
 no blur, short fades, and a picom backend that is easy on weak graphics chips.
@@ -59,7 +59,7 @@ On Ubuntu 25.04 the Kvantum packages are called `qt6-style-kvantum` and
     ./install.sh
 
 Then log out and back in. It only changes settings in your home folder, needs no
-root, and saves your previous settings to `~/.local/state/lxqt-cutementary/backup`
+root, and saves your previous settings to `~/.local/state/lxqt-cutelicious/backup`
 the first time it runs. If the Inter font is missing, it is fetched with
 `apt-get download` and unpacked into `~/.local/share/fonts/inter`.
 
@@ -71,7 +71,7 @@ Papirus.
 
 Pick "Switch Light/Dark Mode" under Preferences in the app menu, or run:
 
-    python3 ~/.local/share/lxqt-cutementary/mode.py dark    # or: light, toggle
+    python3 ~/.local/share/lxqt-cutelicious/mode.py dark    # or: light, toggle
 
 You can also install straight into it with `./install.sh --dark`. The panel, dock,
 title bars, wallpaper and open Qt apps change at once. GTK 3 apps and FeatherPad
@@ -99,16 +99,16 @@ same files (such as panel edits) are lost.
 
 | What | Where |
 | --- | --- |
-| Top bar and menu colours | `lxqt/Cutementary/lxqt-panel.qss` |
-| Dock colours and shape | `plank/Cutementary/dock.theme` |
-| Title bars | `openbox/Cutementary/openbox-3/themerc` |
+| Top bar and menu colours | `lxqt/Cutelicious/lxqt-panel.qss` |
+| Dock colours and shape | `plank/Cutelicious/dock.theme` |
+| Title bars | `openbox/Cutelicious/openbox-3/themerc` |
 | Dark mode colours | `bin/make-dark.py` |
 | Corners, shadows, fades | `picom/picom.conf` |
 | Dock size, starting apps, fonts | `bin/configure.py` |
 | Wallpaper | `bin/make-wallpaper.py` |
 | Icons | `bin/make-icons.py` |
-| Login screen | `sddm/cutementary/` |
-| Boot splash | `plymouth/cutementary/`, `bin/make-splash.py` |
+| Login screen | `sddm/cutelicious/` |
+| Boot splash | `plymouth/cutelicious/`, `bin/make-splash.py` |
 
 Run `./install.sh` again after editing. To change the apps in the dock, drag icons
 in, out or around; running the installer again keeps your arrangement.

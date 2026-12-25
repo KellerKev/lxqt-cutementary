@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Make the dark variants from the light themes. Usage: make-dark.py DATA_DIR
 
-Reads the themes in this project and writes Cutementary-Dark next to the installed
-Cutementary, so a change to the light theme carries over to the dark one.
+Reads the themes in this project and writes Cutelicious-Dark next to the installed
+Cutelicious, so a change to the light theme carries over to the dark one.
 """
 import re
 import shutil
@@ -59,15 +59,15 @@ def dock(text):
     return text
 
 
-copy(HERE / "lxqt/Cutementary", DATA / "lxqt/themes/Cutementary-Dark", recolour)
-copy(HERE / "openbox/Cutementary", DATA / "themes/Cutementary-Dark", recolour)
-copy(HERE / "plank/Cutementary", DATA / "plank/themes/Cutementary-Dark", dock)
+copy(HERE / "lxqt/Cutelicious", DATA / "lxqt/themes/Cutelicious-Dark", recolour)
+copy(HERE / "openbox/Cutelicious", DATA / "themes/Cutelicious-Dark", recolour)
+copy(HERE / "plank/Cutelicious", DATA / "plank/themes/Cutelicious-Dark", dock)
 
 # Same tiles and folders, but with light toolbar icons from Papirus-Dark.
-icons = DATA / "icons/Cutementary-Dark"
+icons = DATA / "icons/Cutelicious-Dark"
 shutil.rmtree(icons, ignore_errors=True)
-shutil.copytree(HERE / "icons/Cutementary", icons, symlinks=True)
+shutil.copytree(HERE / "icons/Cutelicious", icons, symlinks=True)
 index = icons / "index.theme"
 index.write_text(index.read_text()
-                 .replace("Name=Cutementary", "Name=Cutementary-Dark")
+                 .replace("Name=Cutelicious", "Name=Cutelicious-Dark")
                  .replace("Inherits=Papirus,", "Inherits=Papirus-Dark,Papirus,"))

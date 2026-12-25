@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the Cutementary icon theme. Usage: make-icons.py OUTDIR
+"""Draw the Cutelicious icon theme. Usage: make-icons.py OUTDIR
 
 App icons are coloured tiles with a white symbol; the hills at the bottom are
 taken from the wallpaper. Every shape is original and named after a function.
@@ -220,7 +220,7 @@ save("places", "user-trash", BIN.format(paper="", lid=LID))
 save("places", "user-trash-full", BIN.format(paper=PAPER, lid=""))
 
 (out / "index.theme").write_text("""[Icon Theme]
-Name=Cutementary
+Name=Cutelicious
 Comment=Original tiles and folders, with Papirus for everything else
 Inherits=Papirus,hicolor
 Directories=apps/scalable,places/scalable

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Switch Cutementary between light and dark. Usage: mode.py [light|dark|toggle|status]"""
+"""Switch Cutelicious between light and dark. Usage: mode.py [light|dark|toggle|status]"""
 import os
 import re
 import shutil
@@ -35,7 +35,7 @@ def set_keys(path, sections):
 def current():
     conf = CONFIG / "lxqt/lxqt.conf"
     text = conf.read_text() if conf.exists() else ""
-    return "dark" if re.search(r"^theme=Cutementary-Dark$", text, re.M) else "light"
+    return "dark" if re.search(r"^theme=Cutelicious-Dark$", text, re.M) else "light"
 
 
 def run(*command):
@@ -45,7 +45,7 @@ def run(*command):
 
 def apply(mode):
     dark = mode == "dark"
-    theme = "Cutementary-Dark" if dark else "Cutementary"
+    theme = "Cutelicious-Dark" if dark else "Cutelicious"
 
     # FeatherPad colours its text area by itself.
     featherpad = CONFIG / "featherpad/fp.conf"
@@ -64,7 +64,7 @@ def apply(mode):
     run("gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
         "prefer-dark" if dark else "prefer-light")
     run("gsettings", "set",
-        "net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/cutementary/",
+        "net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/cutelicious/",
         "theme", theme)
     # Last, because the running desktop reloads as soon as this file changes.
     # kvantum-dark uses the dark version of the Kvantum theme (KvArc -> KvArcDark), and
@@ -76,9 +76,9 @@ def apply(mode):
 
     if os.environ.get("DISPLAY"):
         run("openbox", "--reconfigure")
-        wallpaper = "cutementary-dark.png" if dark else "cutementary.png"
+        wallpaper = "cutelicious-dark.png" if dark else "cutelicious.png"
         run("pcmanfm-qt", "--profile=lxqt", "--set-wallpaper",
-            str(DATA / "lxqt-cutementary" / wallpaper), "--wallpaper-mode", "zoom")
+            str(DATA / "lxqt-cutelicious" / wallpaper), "--wallpaper-mode", "zoom")
 
 
 if __name__ == "__main__":

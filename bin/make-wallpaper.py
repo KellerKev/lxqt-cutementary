@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the Cutementary wallpaper. Usage: make-wallpaper.py [--dark] OUT.png [WIDTH HEIGHT]"""
+"""Draw the Cutelicious wallpaper. Usage: make-wallpaper.py [--dark] OUT.png [WIDTH HEIGHT]"""
 import math
 import sys
 

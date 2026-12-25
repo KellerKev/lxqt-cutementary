@@ -1,4 +1,4 @@
-/* Cutementary: elementary-style top bar (the dock is themed in plank/) */
+/* Cutelicious: elementary-style top bar (the dock is themed in plank/) */
 
 LXQtPanel #BackgroundWidget {
     background: rgba(20, 24, 32, 72%);

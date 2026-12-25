@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply Cutementary settings to the user's config files, leaving other keys alone."""
+"""Apply Cutelicious settings to the user's config files, leaving other keys alone."""
 import os
 import re
 import subprocess
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from mode import CONFIG, DATA, apply, set_keys
 
-DOCK = "cutementary"
+DOCK = "cutelicious"
 FONT = sys.argv[1] if len(sys.argv) > 1 else "Ubuntu"
 MODE = sys.argv[2] if len(sys.argv) > 2 else "light"
 
@@ -84,10 +84,10 @@ def dock():
     for key, value in settings.items():
         subprocess.run(["gsettings", "set", schema, key, str(value)], check=True)
 
-    autostart = CONFIG / "autostart/cutementary-dock.desktop"
+    autostart = CONFIG / "autostart/cutelicious-dock.desktop"
     autostart.parent.mkdir(parents=True, exist_ok=True)
-    autostart.write_text("[Desktop Entry]\nType=Application\nName=Cutementary dock\n"
-                         f"Exec=\"{DATA}/lxqt-cutementary/start-dock.sh\"\n"
+    autostart.write_text("[Desktop Entry]\nType=Application\nName=Cutelicious dock\n"
+                         f"Exec=\"{DATA}/lxqt-cutelicious/start-dock.sh\"\n"
                          "Icon=plank\nOnlyShowIn=LXQt;\n")
 
 
@@ -107,8 +107,8 @@ def openbox():
         theme = re.sub(r"(<font\b.*?<name>).*?(</name>)", rf"\g<1>{FONT}\g<2>", match[0], flags=re.S)
         theme = re.sub(r"(<size>).*?(</size>)", r"\g<1>10\g<2>", theme)
         # The first <name> outside a <font> block is the theme name.
-        theme = re.sub(r"<name>.*?</name>", "<name>Cutementary</name>", theme, count=1)
-        return re.sub(r"<titleLayout>.*?</titleLayout>", "<titleLayout>CLIM</titleLayout>", theme)
+        theme = re.sub(r"<name>.*?</name>", "<name>Cutelicious</name>", theme, count=1)
+        return re.sub(r"<titleLayout>.*?</titleLayout>", "<titleLayout>LIMC</titleLayout>", theme)
 
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(re.sub(r"<theme>.*?</theme>", patch, text, count=1, flags=re.S))

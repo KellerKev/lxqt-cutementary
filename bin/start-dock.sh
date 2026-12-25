@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Cutementary dock at login.
+# Start the Cutelicious dock at login.
 # Plank aborts without bamfdaemon. After a logout systemd can leave that service
 # blocked ("start request repeated too quickly"), so unblock it and wait for it.
 set -u
@@ -18,7 +18,7 @@ for _ in {1..5}; do
         systemctl --user start bamfdaemon.service 2>/dev/null && break
         sleep 1
     done
-    plank -n cutementary
+    plank -n cutelicious
     status=$?
     # Done if it was closed or stopped, or if the desktop itself is gone.
     [[ $status -eq 0 || $status -eq 143 ]] && exit 0
