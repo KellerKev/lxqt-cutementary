@@ -10,6 +10,7 @@ An LXQt look inspired by elementary OS and CutefishOS:
 - rounded window corners, soft shadows and short fades through picom
 - matching notifications, runner, Qt and GTK themes, Inter font and wallpaper
 - original app and folder icons, with light tray icons for the dark bar
+- light and dark mode, switched from the menu
 - optional login screen (SDDM) and boot splash (Plymouth)
 
 ## Screenshots
@@ -17,6 +18,10 @@ An LXQt look inspired by elementary OS and CutefishOS:
 File manager and text editor:
 
 ![File manager and text editor windows with rounded corners](screenshots/windows.png)
+
+Dark mode:
+
+![The same windows in dark mode, with a night wallpaper](screenshots/dark.png)
 
 Optional login screen:
 
@@ -62,6 +67,17 @@ The app and folder icons are original drawings made for this project. Apps with 
 logo of their own keep it, and everything else, including the tray, comes from
 Papirus.
 
+### Dark mode
+
+Pick "Switch Light/Dark Mode" under Preferences in the app menu, or run:
+
+    python3 ~/.local/share/lxqt-cutementary/mode.py dark    # or: light, toggle
+
+You can also install straight into it with `./install.sh --dark`. The panel, dock,
+title bars, wallpaper and open Qt apps change at once. GTK 3 apps and FeatherPad
+change when you reopen them. Browsers and other apps that follow the system
+setting are told as well. The login screen and boot splash look the same in both modes.
+
 ### Login screen and boot splash
 
     sudo ./install-system.sh
@@ -86,6 +102,7 @@ same files (such as panel edits) are lost.
 | Top bar and menu colours | `lxqt/Cutementary/lxqt-panel.qss` |
 | Dock colours and shape | `plank/Cutementary/dock.theme` |
 | Title bars | `openbox/Cutementary/openbox-3/themerc` |
+| Dark mode colours | `bin/make-dark.py` |
 | Corners, shadows, fades | `picom/picom.conf` |
 | Dock size, starting apps, fonts | `bin/configure.py` |
 | Wallpaper | `bin/make-wallpaper.py` |

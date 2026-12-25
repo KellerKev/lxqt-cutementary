@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Draw the Cutementary wallpaper. Usage: make-wallpaper.py OUT.png [WIDTH HEIGHT]"""
+"""Draw the Cutementary wallpaper. Usage: make-wallpaper.py [--dark] OUT.png [WIDTH HEIGHT]"""
 import math
 import sys
 
 import cairo
 
-out = sys.argv[1]
-w, h = (int(a) for a in sys.argv[2:4]) if len(sys.argv) > 3 else (1920, 1080)
+args = [a for a in sys.argv[1:] if a != "--dark"]
+dark = "--dark" in sys.argv
+out = args[0]
+w, h = (int(a) for a in args[1:3]) if len(args) > 2 else (1920, 1080)
 surface = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
 c = cairo.Context(surface)
 
@@ -24,12 +26,18 @@ def fill(top, bottom, y0, y1):
 
 
 c.rectangle(0, 0, w, h)
-fill("5b7fc4", "f7c9b6", 0, h * 0.75)
+fill(*(("0d1230", "4a3f6b") if dark else ("5b7fc4", "f7c9b6")), 0, h * 0.75)
 
 sun = cairo.RadialGradient(w * .68, h * .42, 0, w * .68, h * .42, h * .5)
-sun.add_color_stop_rgba(0, 1, .95, .85, .75)
-sun.add_color_stop_rgba(.12, 1, .92, .8, .45)
-sun.add_color_stop_rgba(1, 1, .85, .75, 0)
+if dark:  # a small moon with a cool glow
+    sun.add_color_stop_rgba(0, .93, .95, 1, .95)
+    sun.add_color_stop_rgba(.055, .90, .93, 1, .92)
+    sun.add_color_stop_rgba(.062, .70, .76, 1, .28)
+    sun.add_color_stop_rgba(1, .55, .60, .95, 0)
+else:
+    sun.add_color_stop_rgba(0, 1, .95, .85, .75)
+    sun.add_color_stop_rgba(.12, 1, .92, .8, .45)
+    sun.add_color_stop_rgba(1, 1, .85, .75, 0)
 c.set_source(sun)
 c.paint()
 
@@ -40,6 +48,10 @@ layers = [
     (.82, .050, 2.1, 1.2, "3d5a98", "4d66a3"),
     (.91, .040, 1.7, 3.3, "24407a", "1b3060"),
 ]
+if dark:
+    night = [("3f3a66", "4b4270"), ("2f3260", "3a3866"), ("232a52", "2b3058"),
+             ("182044", "1e2649"), ("0f1530", "0a0e22")]
+    layers = [(*layer[:4], *colours) for layer, colours in zip(layers, night)]
 for base, amp, freq, phase, top, bottom in layers:
     c.move_to(0, h)
     for x in range(0, w + 8, 8):

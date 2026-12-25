@@ -6,30 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOME = Path.home()
-CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
-DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
+from mode import CONFIG, DATA, apply, set_keys
+
 DOCK = "cutementary"
 FONT = sys.argv[1] if len(sys.argv) > 1 else "Ubuntu"
-
-
-def set_keys(path, sections):
-    """Set keys in an INI file line by line, so Qt's escaped values survive."""
-    lines = path.read_text().splitlines() if path.exists() else []
-    for section, keys in sections.items():
-        header = f"[{section}]"
-        if header not in lines:
-            if lines and lines[-1]:
-                lines.append("")
-            lines.append(header)
-        start = lines.index(header) + 1
-        end = next((i for i in range(start, len(lines)) if lines[i].startswith("[")), len(lines))
-        body = [l for l in lines[start:end]
-                if l.strip() and re.split(r"\s*=", l, maxsplit=1)[0] not in keys]
-        body += [f"{k}={v}" for k, v in keys.items()]
-        lines[start:end] = body + ([""] if end < len(lines) else [])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n")
+MODE = sys.argv[2] if len(sys.argv) > 2 else "light"
 
 
 def desktop_file(*names):
@@ -79,7 +60,7 @@ def panel():
 def dock():
     """Set up a separate Plank dock, so an existing "dock1" is left alone."""
     launchers = CONFIG / "plank" / DOCK / "launchers"
-    settings = {"theme": "Cutementary", "position": "bottom", "alignment": "center",
+    settings = {"position": "bottom", "alignment": "center",
                 "icon-size": 44, "hide-mode": "intelligent"}
     if not launchers.exists():  # keep the user's own arrangement on later runs
         wanted = [
@@ -134,12 +115,11 @@ def openbox():
 
 
 set_keys(CONFIG / "lxqt/lxqt.conf", {
-    "General": {"theme": "Cutementary", "icon_theme": "Cutementary"},
-    "Qt": {"style": "kvantum", "font": f'"{FONT},10,-1,5,50,0,0,0,0,0"'},
+    "Qt": {"font": f'"{FONT},10,-1,5,50,0,0,0,0,0"'},
 })
 set_keys(CONFIG / "Kvantum/kvantum.kvconfig", {"General": {"theme": "KvArc"}})
-set_keys(CONFIG / "gtk-3.0/settings.ini", {"Settings": {
-    "gtk-theme-name": "Arc", "gtk-icon-theme-name": "Cutementary", "gtk-font-name": f"{FONT} 10"}})
+set_keys(CONFIG / "gtk-3.0/settings.ini", {"Settings": {"gtk-font-name": f"{FONT} 10"}})
 panel()
 dock()
 openbox()
+apply(MODE)  # theme names, colours and wallpaper

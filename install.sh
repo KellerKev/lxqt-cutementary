@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Install Cutementary for the current user. No root needed; undo with ./uninstall.sh
+# Usage: ./install.sh [--light|--dark]   (default: keep the current mode, light at first)
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -9,11 +10,19 @@ backup=${XDG_STATE_HOME:-$HOME/.local/state}/lxqt-cutementary/backup
 files=(lxqt/lxqt.conf lxqt/panel.conf Kvantum/kvantum.kvconfig gtk-3.0/settings.ini
        openbox/rc.xml picom.conf)
 
+case ${1:-} in
+    --dark) mode=dark ;;
+    --light) mode=light ;;
+    "") mode=$(python3 "$here/bin/mode.py" status) ;;
+    *) echo "Usage: ./install.sh [--light|--dark]" >&2; exit 2 ;;
+esac
+
 if ! command -v plank >/dev/null; then
     echo "Plank is needed for the dock. Install it first: sudo apt install plank" >&2
     exit 1
 fi
-for path in /usr/share/Kvantum/KvArc /usr/share/themes/Arc/gtk-3.0 /usr/share/icons/Papirus/index.theme; do
+for path in /usr/share/Kvantum/{KvArc,KvArcDark} /usr/share/themes/{Arc,Arc-Dark}/gtk-3.0 \
+            /usr/share/icons/{Papirus,Papirus-Dark}/index.theme; do
     [[ -e $path ]] || echo "Warning: $path is missing, see Requirements in README.md" >&2
 done
 
@@ -33,6 +42,11 @@ if [[ ! -d $backup ]]; then
     echo "Backed up current settings to $backup"
 fi
 
+# Added later than the rest of the backup, so it has its own check.
+if [[ ! -e $backup/.color-scheme ]]; then
+    gsettings get org.gnome.desktop.interface color-scheme > "$backup/.color-scheme" 2>/dev/null || true
+fi
+
 mkdir -p "$data/lxqt/themes" "$data/themes" "$data/plank/themes" "$data/lxqt-cutementary" "$config"
 cp -r "$here/lxqt/Cutementary" "$data/lxqt/themes/"
 cp -r "$here/openbox/Cutementary" "$data/themes/"
@@ -40,7 +54,21 @@ cp -r "$here/plank/Cutementary" "$data/plank/themes/"
 rm -rf "$data/icons/Cutementary"
 mkdir -p "$data/icons"
 cp -a "$here/icons/Cutementary" "$data/icons/"
-cp "$here/wallpapers/cutementary.png" "$here/bin/start-dock.sh" "$data/lxqt-cutementary/"
+python3 "$here/bin/make-dark.py" "$data"
+cp "$here"/wallpapers/*.png "$here/bin/start-dock.sh" "$here/bin/mode.py" "$data/lxqt-cutementary/"
+mkdir -p "$data/applications"
+cat > "$data/applications/cutementary-mode.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Switch Light/Dark Mode
+Name[de]=Hell/Dunkel umschalten
+Name[nl]=Licht/donker wisselen
+Comment=Switch the Cutementary look between light and dark
+Exec=python3 "$data/lxqt-cutementary/mode.py" toggle
+Icon=preferences-desktop-theme
+Categories=Settings;DesktopSettings;Qt;LXQt;
+OnlyShowIn=LXQt;
+EOF
 cp "$here/picom/picom.conf" "$config/picom.conf"
 
 has_inter() { [[ -n $(fc-list "Inter" family) ]]; }
@@ -59,14 +87,11 @@ font=Ubuntu
 if has_inter; then font=Inter; fi
 echo "Using font: $font"
 
-python3 "$here/bin/configure.py" "$font"
+python3 "$here/bin/configure.py" "$font" "$mode"
 
 # Reload what can be reloaded in place; the panel layout is read at login.
 if [[ -n ${DISPLAY:-} ]]; then
-    openbox --reconfigure || true
     pkill -USR1 -u "$USER" -x picom || true
-    pcmanfm-qt --profile=lxqt --set-wallpaper "$data/lxqt-cutementary/cutementary.png" \
-        --wallpaper-mode zoom || true
     if ! pgrep -u "$USER" -f '^plank -n cutementary$' >/dev/null; then
         setsid -f "$data/lxqt-cutementary/start-dock.sh" >/dev/null 2>&1 || true
     fi
