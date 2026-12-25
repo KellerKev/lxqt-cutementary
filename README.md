@@ -10,6 +10,16 @@ An LXQt look inspired by elementary OS and CutefishOS:
 - original app and folder icons, with light tray icons for the dark bar
 - optional login screen (SDDM) and boot splash (Plymouth)
 
+## Makes old hardware shine again
+
+Cutementary is built and used every day on an Odys Winbook 14, a budget laptop
+with 4 GB of RAM and Intel HD 500 graphics. With Lubuntu underneath, it gives
+small, older machines like this a fresh, modern desktop. Effects are kept light:
+no blur, short fades, and a picom backend that is easy on weak graphics chips.
+
+If white windows flicker on a laptop like this, see
+[Troubleshooting](#troubleshooting).
+
 This is an independent project, not affiliated with elementary or CutefishOS.
 
 ## Requirements
@@ -80,7 +90,7 @@ in, out or around; running the installer again keeps your arrangement.
 
 If plain white windows flicker in every app, not just the browser, the Intel
 driver's framebuffer compression may be the cause. Turning it off appears to have
-stopped the flicker on a laptop with Intel HD 500 graphics (Apollo Lake, kernel
+stopped the flicker on the Odys Winbook 14 (Intel HD 500, Apollo Lake, kernel
 7.0). The installer does not change this setting. To try it:
 
     echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT i915.enable_fbc=0"' | sudo tee /etc/default/grub.d/i915-fbc.cfg
