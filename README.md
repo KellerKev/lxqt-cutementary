@@ -1,5 +1,7 @@
 # Cutementary for LXQt
 
+![Desktop with the top bar, dock and wallpaper](screenshots/desktop.png)
+
 An LXQt look inspired by elementary OS and CutefishOS:
 
 - translucent top bar with an app menu, centred clock and tray
@@ -9,6 +11,16 @@ An LXQt look inspired by elementary OS and CutefishOS:
 - matching notifications, runner, Qt and GTK themes, Inter font and wallpaper
 - original app and folder icons, with light tray icons for the dark bar
 - optional login screen (SDDM) and boot splash (Plymouth)
+
+## Screenshots
+
+File manager and text editor:
+
+![File manager and text editor windows with rounded corners](screenshots/windows.png)
+
+Optional login screen:
+
+![Login screen with clock and password field](screenshots/login.png)
 
 ## Makes old hardware shine again
 
@@ -88,10 +100,9 @@ in, out or around; running the installer again keeps your arrangement.
 
 ### White areas flicker on Intel graphics
 
-If plain white windows flicker in every app, not just the browser, the Intel
-driver's framebuffer compression may be the cause. Turning it off appears to have
-stopped the flicker on the Odys Winbook 14 (Intel HD 500, Apollo Lake, kernel
-7.0). The installer does not change this setting. To try it:
+If plain white windows flicker in every app, not just the browser, turn off the
+Intel driver's framebuffer compression. This stopped the flicker on the Odys
+Winbook 14 (Intel HD 500, Apollo Lake, kernel 7.0). The installer does not change this setting. To turn it off:
 
     echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT i915.enable_fbc=0"' | sudo tee /etc/default/grub.d/i915-fbc.cfg
     sudo update-grub
